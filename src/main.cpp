@@ -1,5 +1,6 @@
-
+#include <stdexcept>
 #include "Router.h"
+#include "NetworkGraph.h"
 #include <iostream>
 using namespace std;
 
@@ -34,5 +35,48 @@ int main()
         cout << "Error: " << e.what() << endl;
     }
 
+
+    cout << "\n===== NETWORK GRAPH TESTING =====\n";
+    NetworkGraph graph;
+    graph.add_Router(101);
+    graph.add_Router(102);
+    graph.add_Router(103);
+    graph.addConnection(101,102,5);
+    graph.addConnection(102,103,8);
+    
+    try{
+        graph.addConnection(101,102,10);
+    }
+    catch (const invalid_argument& e){
+        cout << "Error: " << e.what() << endl;
+    }  
+    
+
+    try{
+        graph.addConnection(101,101,10);
+    }
+    catch (const invalid_argument& e){
+        cout << "Error: " << e.what() << endl;
+    }  
+
+
+    try{
+        graph.addConnection(101,999,10);
+    }
+    catch (const invalid_argument& e){
+        cout << "Error: " << e.what() << endl;
+    }   
+    
+    
+    try{
+        graph.addConnection(101,103,-5);
+    }
+    catch (const invalid_argument& e)
+    {
+        cout << "Error: " << e.what() << endl;
+    }
+
+    cout<<"======Display Graph===== "<<endl;
+    graph.displayGraph();
     return 0;
 }
