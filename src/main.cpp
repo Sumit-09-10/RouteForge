@@ -31,14 +31,12 @@ void displayRoute(const vector<int>& route)
 
 int main()
 {
-    cout << "====================================\n";
-    cout << "          ROUTEFORGE\n";
-    cout << "     Network Routing Simulator\n";
-    cout << "====================================\n";
+    cout << "          ROUTEFORGE"<<endl;
+    cout << "     Network Routing Simulator"<<endl;
+    
 
-    // ================= ROUTER TESTING =================
 
-    cout << "\n===== ROUTER TESTING =====\n";
+    cout << "===== ROUTER TESTING ====="<<endl;
 
     Router router1(101, "Router_A");
 
@@ -58,9 +56,8 @@ int main()
         cout << "Invalid Router Test: " << e.what() << endl;
     }
 
-    // ================= NETWORK GRAPH =================
 
-    cout << "\n===== NETWORK GRAPH TESTING =====\n";
+    cout << "===== NETWORK GRAPH TESTING ====="<<endl;
 
     NetworkGraph graph;
 
@@ -75,12 +72,11 @@ int main()
     graph.addConnection(101, 103, 20);
     graph.addConnection(103, 104, 3);
 
-    cout << "\nNetwork Topology:\n";
+    cout << "Network Topology:<<endl";
     graph.displayGraph();
 
-    // ================= GRAPH VALIDATION =================
 
-    cout << "\n===== GRAPH VALIDATION =====\n";
+    cout << "===== GRAPH VALIDATION ====="<<endl;
 
     try
     {
@@ -118,9 +114,8 @@ int main()
         cout << "Invalid Latency: " << e.what() << endl;
     }
 
-    // ================= BFS TESTING =================
 
-    cout << "\n===== BFS: MINIMUM-HOP ROUTING =====\n";
+    cout << "===== BFS: MINIMUM-HOP ROUTING ====="<<endl;
 
     BFS bfs(graph);
 
@@ -138,9 +133,8 @@ int main()
     displayRoute(bfs.findRoute(101, 105));
     cout << endl;
 
-    // ================= DIJKSTRA TESTING =================
 
-    cout << "\n===== DIJKSTRA: MINIMUM-LATENCY ROUTING =====\n";
+    cout << "===== DIJKSTRA: MINIMUM-LATENCY ROUTING ====="<<endl;
 
     Dijkstra dijkstra(graph);
 
@@ -158,9 +152,8 @@ int main()
     displayRoute(dijkstra.findRoute(101, 105));
     cout << endl;
 
-    // ================= ROUTING COMPARISON =================
 
-    cout << "\n===== BFS VS DIJKSTRA COMPARISON =====\n";
+    cout << "  BFS VS DIJKSTRA COMPARISON ";
 
     cout << "BFS Route: ";
     displayRoute(bfsRoute);
@@ -170,12 +163,11 @@ int main()
     displayRoute(dijkstraRoute);
     cout << endl;
 
-    cout << "\nBFS finds the route with minimum hops.\n";
-    cout << "Dijkstra finds the route with minimum total latency.\n";
+    cout << "\nBFS finds the route with minimum hops."<<endl;
+    cout << "Dijkstra finds the route with minimum total latency."<<endl;
 
-    // ================= INVALID ROUTE TEST =================
 
-    cout << "\n===== INVALID ROUTE TESTING =====\n";
+    cout << "     INVALID ROUTE TESTING "<<endl;
 
     try
     {
@@ -186,9 +178,7 @@ int main()
         cout << "Invalid Destination: " << e.what() << endl;
     }
 
-    cout << "\n====================================\n";
-    cout << "       ROUTEFORGE EXECUTION END\n";
-    cout << "====================================\n";
+    cout << "       ROUTEFORGE EXECUTION END  "<<endl;
 
     return 0;
 }
