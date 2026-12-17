@@ -46,3 +46,14 @@ void NetworkGraph::displayGraph() const{
         cout<<endl;
     }
 }
+
+bool NetworkGraph::hasRouter(int routerId)const{
+    return adjacencyList.find(routerId) !=adjacencyList.end();
+}
+const vector<pair<int,int>>& NetworkGraph::getNeighbors(int routerId)const{
+    auto it = adjacencyList.find(routerId);
+    if(it == adjacencyList.end()){
+        throw invalid_argument("Router does not exist");
+    }
+    return it->second;
+}

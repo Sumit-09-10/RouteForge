@@ -12,4 +12,6 @@ public:
     void add_Router(int routerId);
     void addConnection(int sourceId, int destinationId, int latency);
     void displayGraph() const;
+    bool hasRouter(int routerId)const;
+    const vector<pair<int,int>>& getNeighbors(int routerId)const;
 };

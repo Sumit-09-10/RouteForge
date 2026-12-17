@@ -10,6 +10,7 @@ add_executable(RouteForge
     src/main.cpp
     src/Router.cpp
     src/NetworkGraph.cpp
+    src/BFS.cpp
 )
 
 target_include_directories(RouteForge PRIVATE include)
