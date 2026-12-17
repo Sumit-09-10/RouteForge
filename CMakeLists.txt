@@ -11,6 +11,7 @@ add_executable(RouteForge
     src/Router.cpp
     src/NetworkGraph.cpp
     src/BFS.cpp
+    src/Dijkstra.cpp
 )
 
 target_include_directories(RouteForge PRIVATE include)

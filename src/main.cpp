@@ -1,11 +1,12 @@
 
-#include <stdexcept>
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 
 #include "Router.h"
 #include "NetworkGraph.h"
 #include "BFS.h"
+#include "Dijkstra.h"
 
 using namespace std;
 
@@ -30,8 +31,10 @@ void displayRoute(const vector<int>& route)
 
 int main()
 {
-    cout << "           ROUTEFORGE          \n";
-    cout << "   Network Routing Simulator   \n";
+    cout << "====================================\n";
+    cout << "          ROUTEFORGE\n";
+    cout << "     Network Routing Simulator\n";
+    cout << "====================================\n";
 
     // ================= ROUTER TESTING =================
 
@@ -39,19 +42,12 @@ int main()
 
     Router router1(101, "Router_A");
 
-    cout << "\nInitial Router Details:\n";
     cout << "Router ID: " << router1.getId() << endl;
     cout << "Router Name: " << router1.getName() << endl;
-
-    cout << "\nUpdating Router Name...\n";
 
     router1.setName("Router_B");
 
-    cout << "Updated Router Details:\n";
-    cout << "Router ID: " << router1.getId() << endl;
-    cout << "Router Name: " << router1.getName() << endl;
-
-    cout << "\nTesting Invalid Router ID...\n";
+    cout << "Updated Name: " << router1.getName() << endl;
 
     try
     {
@@ -59,10 +55,10 @@ int main()
     }
     catch (const invalid_argument& e)
     {
-        cout << "Error: " << e.what() << endl;
+        cout << "Invalid Router Test: " << e.what() << endl;
     }
 
-    // ================= NETWORK GRAPH TESTING =================
+    // ================= NETWORK GRAPH =================
 
     cout << "\n===== NETWORK GRAPH TESTING =====\n";
 
@@ -74,23 +70,17 @@ int main()
     graph.add_Router(104);
     graph.add_Router(105);
 
-    cout << "\n===== ROUTER EXISTENCE CHECK =====\n";
-
-    for (int id = 101; id <= 105; id++)
-    {
-        cout << "Router " << id << ": "
-             << (graph.hasRouter(id) ? "EXISTS" : "MISSING")
-             << endl;
-    }
-
-    // Add connections
-
     graph.addConnection(101, 102, 5);
     graph.addConnection(102, 103, 8);
     graph.addConnection(101, 103, 20);
     graph.addConnection(103, 104, 3);
 
-    // Duplicate connection test
+    cout << "\nNetwork Topology:\n";
+    graph.displayGraph();
+
+    // ================= GRAPH VALIDATION =================
+
+    cout << "\n===== GRAPH VALIDATION =====\n";
 
     try
     {
@@ -98,10 +88,8 @@ int main()
     }
     catch (const invalid_argument& e)
     {
-        cout << "Duplicate Connection Test: " << e.what() << endl;
+        cout << "Duplicate Connection: " << e.what() << endl;
     }
-
-    // Self-connection test
 
     try
     {
@@ -109,10 +97,8 @@ int main()
     }
     catch (const invalid_argument& e)
     {
-        cout << "Self Connection Test: " << e.what() << endl;
+        cout << "Self Connection: " << e.what() << endl;
     }
-
-    // Non-existing router test
 
     try
     {
@@ -120,11 +106,8 @@ int main()
     }
     catch (const invalid_argument& e)
     {
-        cout << "Invalid Router Test: " << e.what() << endl;
+        cout << "Invalid Router: " << e.what() << endl;
     }
-
-    // Negative latency test
-    // 101-105 does not already exist.
 
     try
     {
@@ -132,55 +115,80 @@ int main()
     }
     catch (const invalid_argument& e)
     {
-        cout << "Invalid Latency Test: " << e.what() << endl;
+        cout << "Invalid Latency: " << e.what() << endl;
     }
-
-    cout << "\n===== NETWORK GRAPH DISPLAY =====\n";
-
-    graph.displayGraph();
 
     // ================= BFS TESTING =================
 
-    cout << "\n===== BFS ROUTE FINDING TESTING =====\n";
+    cout << "\n===== BFS: MINIMUM-HOP ROUTING =====\n";
 
     BFS bfs(graph);
 
-    vector<int> route1 = bfs.findRoute(101, 104);
-    vector<int> route2 = bfs.findRoute(102, 102);
-    vector<int> route3 = bfs.findRoute(104, 101);
-    vector<int> route4 = bfs.findRoute(101, 105);
+    vector<int> bfsRoute = bfs.findRoute(101, 104);
 
-    cout << "\nRoute 1 (101 -> 104): ";
-    displayRoute(route1);
+    cout << "Route (101 -> 104): ";
+    displayRoute(bfsRoute);
     cout << endl;
 
-    cout << "Route 2 (102 -> 102): ";
-    displayRoute(route2);
+    cout << "Route (102 -> 102): ";
+    displayRoute(bfs.findRoute(102, 102));
     cout << endl;
 
-    cout << "Route 3 (104 -> 101): ";
-    displayRoute(route3);
+    cout << "Route (101 -> 105): ";
+    displayRoute(bfs.findRoute(101, 105));
     cout << endl;
 
-    cout << "Route 4 (101 -> 105): ";
-    displayRoute(route4);
+    // ================= DIJKSTRA TESTING =================
+
+    cout << "\n===== DIJKSTRA: MINIMUM-LATENCY ROUTING =====\n";
+
+    Dijkstra dijkstra(graph);
+
+    vector<int> dijkstraRoute = dijkstra.findRoute(101, 104);
+
+    cout << "Route (101 -> 104): ";
+    displayRoute(dijkstraRoute);
     cout << endl;
 
-    // Invalid destination test
+    cout << "Route (102 -> 102): ";
+    displayRoute(dijkstra.findRoute(102, 102));
+    cout << endl;
 
-    cout << "\nInvalid Destination Test (101 -> 999): ";
+    cout << "Route (101 -> 105): ";
+    displayRoute(dijkstra.findRoute(101, 105));
+    cout << endl;
+
+    // ================= ROUTING COMPARISON =================
+
+    cout << "\n===== BFS VS DIJKSTRA COMPARISON =====\n";
+
+    cout << "BFS Route: ";
+    displayRoute(bfsRoute);
+    cout << endl;
+
+    cout << "Dijkstra Route: ";
+    displayRoute(dijkstraRoute);
+    cout << endl;
+
+    cout << "\nBFS finds the route with minimum hops.\n";
+    cout << "Dijkstra finds the route with minimum total latency.\n";
+
+    // ================= INVALID ROUTE TEST =================
+
+    cout << "\n===== INVALID ROUTE TESTING =====\n";
 
     try
     {
-        vector<int> invalidRoute = bfs.findRoute(101, 999);
-        displayRoute(invalidRoute);
+        dijkstra.findRoute(101, 999);
     }
     catch (const invalid_argument& e)
     {
-        cout << "Error: " << e.what();
+        cout << "Invalid Destination: " << e.what() << endl;
     }
 
-    cout << endl;
+    cout << "\n====================================\n";
+    cout << "       ROUTEFORGE EXECUTION END\n";
+    cout << "====================================\n";
 
     return 0;
 }
