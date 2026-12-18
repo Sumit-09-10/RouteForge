@@ -1,15 +1,15 @@
+
 #include "Router.h"
+
 #include <stdexcept>
 
 Router::Router(int id, const string& name)
+    : routerId(id), routerName(name)
 {
     if (id <= 0)
     {
         throw invalid_argument("Router ID must be positive.");
     }
-
-    routerId = id;
-    routerName = name;
 }
 
 int Router::getId() const

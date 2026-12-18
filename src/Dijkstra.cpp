@@ -20,13 +20,10 @@ vector<int> Dijkstra::findRoute(int sourceRouterId, int destinationRouterId)
         throw invalid_argument("One or both routers do not exist");
     }
 
-    // Minimum distance from source to each discovered router
     unordered_map<int, int> distance;
-
-    // Parent router for path reconstruction
     unordered_map<int, int> parent;
 
-    // Min-heap: {distance, routerId}
+    // Min-heap stores {distance, routerId}
     priority_queue<
         pair<int, int>,
         vector<pair<int, int>>,
@@ -43,13 +40,11 @@ vector<int> Dijkstra::findRoute(int sourceRouterId, int destinationRouterId)
 
         pq.pop();
 
-        // Ignore outdated priority queue entries
         if (currentDistance > distance[currentRouter])
         {
             continue;
         }
 
-        // Destination reached with its minimum distance
         if (currentRouter == destinationRouterId)
         {
             break;
@@ -78,15 +73,12 @@ vector<int> Dijkstra::findRoute(int sourceRouterId, int destinationRouterId)
         }
     }
 
-    // No route exists
     if (distance.find(destinationRouterId) == distance.end())
     {
         return {};
     }
 
-    // Reconstruct shortest path
     vector<int> path;
-
     int current = destinationRouterId;
 
     while (current != sourceRouterId)
